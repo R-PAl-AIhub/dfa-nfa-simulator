@@ -1,0 +1,94 @@
+.graph-container {
+  background: rgba(15, 20, 35, 0.65);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.graph-container.empty {
+  height: 350px;
+}
+
+.graph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: #475569;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  opacity: 0.4;
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* Node animations */
+.node-group {
+  transition: opacity 0.3s;
+}
+
+.node-circle {
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.node-label {
+  transition: fill 0.3s;
+  user-select: none;
+  pointer-events: none;
+}
+
+.node-active .node-circle {
+  animation: node-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%, 100% { stroke-width: 2; }
+  50% { stroke-width: 3.5; }
+}
+
+/* Edge animations */
+.edge-path {
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+
+.edge-label {
+  transition: fill 0.3s;
+  user-select: none;
+  pointer-events: none;
+}
+
+.edge-active .edge-path {
+  animation: edge-dash 1s linear infinite;
+  stroke-dasharray: 8 4;
+}
+
+@keyframes edge-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+.label-active {
+  font-weight: 800;
+}
